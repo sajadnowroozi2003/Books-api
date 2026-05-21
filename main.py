@@ -36,3 +36,11 @@ def get_book(book_id: int):
         raise HTTPException(status_code=404, detail="Book not found")
 
     return books[book_id]
+
+
+@app.delete("/books/{book_id}", status_code=204)
+def delete_book(book_id: int):
+    if book_id not in books:
+        raise HTTPException(status_code=404, detail="Book not found")
+
+    del books[book_id]

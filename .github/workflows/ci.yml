@@ -27,6 +27,7 @@ jobs:
           pip install pytest
           pip install ruff
           pip install mypy
+          pip install httpx
 
       - name: Run Ruff
         run: ruff check .
